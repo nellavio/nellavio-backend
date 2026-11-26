@@ -25,24 +25,24 @@
     "prepare": "husky"
   },
   "engines": {
-    "node": "^22.22.1 || >=24.0.0",
+    "node": "^22.22.1 || ^24.0.0 || >=26.0.0",
     "npm": ">=7.19"
   },
   "dependencies": {
-    "@fastify/compress": "^9.2.0",
-    "@fastify/cors": "^11.3.0",
-    "@fastify/helmet": "^13.1.1",
-    "@fastify/rate-limit": "^11.2.0",
-    "@prisma/adapter-pg": "^7.10.0",
-    "@prisma/client": "^7.10.0",
-    "better-auth": "^1.7.2",
-    "dotenv": "^17.4.2",
-    "fastify": "^5.12.1",
-    "graphql": "^16.14.2",
+    "@fastify/compress": "^9.3.0",
+    "@fastify/cors": "^11.4.1",
+    "@fastify/helmet": "^13.2.0",
+    "@fastify/rate-limit": "^11.2.2",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "better-auth": "^1.7.20",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.8",
+    "graphql": "^17.1.0",
     "graphql-type-json": "^0.3.2",
-    "mercurius": "^16.10.0",
-    "pg": "^8.23.0",
-    "prisma": "^7.10.0",
+    "mercurius": "^16.12.2",
+    "pg": "^8.23.1",
+    "prisma": "^7.10.1",
     "typescript": "^6.0.3"
   },
   "prisma": {
@@ -59,19 +59,19 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
-    "@types/node": "^26.4.0",
+    "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",
-    "@vitest/ui": "^4.1.11",
+    "@vitest/ui": "^5.1.0",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.4.1",
+    "lint-staged": "^17.6.0",
     "nodemon": "^3.1.14",
-    "prettier": "^3.9.6",
-    "tsx": "^4.23.12",
-    "typescript-eslint": "^8.68.0",
-    "vitest": "^4.1.11",
-    "vitest-mock-extended": "^5.1.1"
+    "prettier": "^3.9.10",
+    "tsx": "^4.23.15",
+    "typescript-eslint": "^8.72.2",
+    "vitest": "^5.1.0",
+    "vitest-mock-extended": "^6.0.0"
   }
 }

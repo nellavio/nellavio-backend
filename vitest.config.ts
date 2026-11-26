@@ -5,7 +5,7 @@ export default defineConfig({
   resolve: {
     dedupe: ["graphql"],
     alias: {
-      graphql: resolve(__dirname, "node_modules/graphql/index.js"),
+      graphql: resolve(__dirname, "node_modules/graphql/index.mjs"),
     },
   },
   test: {
@@ -16,7 +16,7 @@ export default defineConfig({
     setupFiles: ["./src/tests/setup.ts"],
     server: {
       deps: {
-        inline: ["graphql", "mercurius", "graphql-type-json"],
+        inline: ["mercurius", "graphql-type-json"],
       },
     },
     coverage: {
