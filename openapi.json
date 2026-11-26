@@ -1,0 +1,1141 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nellavio Backend API",
+    "description": "REST API for the Nellavio dashboard. Every endpoint requires a session cookie issued by /api/auth.",
+    "version": "2.0.2"
+  },
+  "components": {
+    "schemas": {}
+  },
+  "paths": {
+    "/api/data/homepage": {
+      "get": {
+        "summary": "Homepage dashboard data",
+        "tags": ["data"],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "bestSellingProducts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "sales": {
+                            "type": "number"
+                          },
+                          "profit": {
+                            "type": "number"
+                          }
+                        },
+                        "required": ["name", "sales", "profit"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "customerSatisfaction": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "brandName": {
+                            "type": "string"
+                          },
+                          "customerSatisfaction": {
+                            "type": "number"
+                          },
+                          "totalSales": {
+                            "type": "integer"
+                          },
+                          "numberOfOrders": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "brandName",
+                          "customerSatisfaction",
+                          "totalSales",
+                          "numberOfOrders"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "threeSmallCards": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "metric": {
+                            "type": "string"
+                          },
+                          "metricPrev": {
+                            "type": "string"
+                          },
+                          "delta": {
+                            "type": "string"
+                          },
+                          "deltaType": {
+                            "type": "string"
+                          },
+                          "color": {
+                            "type": "string"
+                          },
+                          "increased": {
+                            "type": "boolean"
+                          },
+                          "changeValue": {
+                            "type": "number"
+                          },
+                          "changeText": {
+                            "type": "string"
+                          },
+                          "chartData": {}
+                        },
+                        "required": [
+                          "title",
+                          "metric",
+                          "metricPrev",
+                          "delta",
+                          "deltaType",
+                          "color",
+                          "increased",
+                          "changeValue",
+                          "changeText",
+                          "chartData"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "fourSmallCards": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "metric": {
+                            "type": "string"
+                          },
+                          "metricPrev": {
+                            "type": "string"
+                          },
+                          "delta": {
+                            "type": "string"
+                          },
+                          "deltaType": {
+                            "type": "string"
+                          },
+                          "color": {
+                            "type": "string"
+                          },
+                          "increased": {
+                            "type": "boolean"
+                          },
+                          "changeValue": {
+                            "type": "number"
+                          },
+                          "changeText": {
+                            "type": "string"
+                          },
+                          "chartData": {}
+                        },
+                        "required": [
+                          "title",
+                          "metric",
+                          "metricPrev",
+                          "delta",
+                          "deltaType",
+                          "color",
+                          "increased",
+                          "changeValue",
+                          "changeText",
+                          "chartData"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "revenueOverTime": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "websiteSales": {
+                            "type": "integer"
+                          },
+                          "inStoreSales": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": ["date", "websiteSales", "inStoreSales"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "revenuePerCountry": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "price": {
+                            "type": "number"
+                          }
+                        },
+                        "required": ["name", "price"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "weeklyPerformance": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "revenue": {
+                            "type": "number"
+                          },
+                          "profit": {
+                            "type": "number"
+                          }
+                        },
+                        "required": ["name", "revenue", "profit"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "weeklyActivities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "user": {
+                            "type": ["string", "null"]
+                          },
+                          "action": {
+                            "type": "string"
+                          },
+                          "time": {
+                            "type": "string"
+                          },
+                          "icon": {
+                            "type": "string"
+                          },
+                          "color": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "user",
+                          "action",
+                          "time",
+                          "icon",
+                          "color"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "bestSellingProducts",
+                    "customerSatisfaction",
+                    "threeSmallCards",
+                    "fourSmallCards",
+                    "revenueOverTime",
+                    "revenuePerCountry",
+                    "weeklyPerformance",
+                    "weeklyActivities"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data/analytics": {
+      "get": {
+        "summary": "Analytics dashboard data",
+        "tags": ["data"],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "assets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "industry": {
+                            "type": "string"
+                          },
+                          "sales": {
+                            "type": "integer"
+                          },
+                          "delta": {
+                            "type": "number"
+                          },
+                          "deltaType": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "industry",
+                          "sales",
+                          "delta",
+                          "deltaType",
+                          "status"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "revenueTrends": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "month": {
+                            "type": "string"
+                          },
+                          "sales": {
+                            "type": "number"
+                          },
+                          "profit": {
+                            "type": "number"
+                          }
+                        },
+                        "required": ["month", "sales", "profit"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "todaySales": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "hour": {
+                            "type": "string"
+                          },
+                          "today": {
+                            "type": "integer"
+                          },
+                          "average": {
+                            "type": "integer"
+                          },
+                          "yesterday": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": ["hour", "today", "average", "yesterday"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "yearOverview": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "phones": {
+                            "type": "integer"
+                          },
+                          "tablets": {
+                            "type": "integer"
+                          },
+                          "laptops": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": ["name", "phones", "tablets", "laptops"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "marketMetrics": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "metric": {
+                            "type": "string"
+                          },
+                          "phones": {
+                            "type": "integer"
+                          },
+                          "laptops": {
+                            "type": "integer"
+                          },
+                          "maxValue": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": ["metric", "phones", "laptops", "maxValue"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "kpis": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "change": {
+                            "type": "number"
+                          },
+                          "format": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["key", "value", "change", "format"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "recentTransactions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "orderId": {
+                            "type": "string"
+                          },
+                          "product": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "amount": {
+                            "type": "number"
+                          },
+                          "status": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "orderId",
+                          "product",
+                          "category",
+                          "amount",
+                          "status"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "topCustomers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "handle": {
+                            "type": "string"
+                          },
+                          "amount": {
+                            "type": "number"
+                          },
+                          "tier": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["name", "handle", "amount", "tier"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "salesChannels": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "share": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": ["key", "share"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "summary": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "todaySalesTotal": {
+                              "type": "number"
+                            }
+                          },
+                          "required": ["todaySalesTotal"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "assets",
+                    "revenueTrends",
+                    "todaySales",
+                    "yearOverview",
+                    "marketMetrics",
+                    "kpis",
+                    "recentTransactions",
+                    "topCustomers",
+                    "salesChannels",
+                    "summary"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data/orders": {
+      "get": {
+        "summary": "List of orders",
+        "tags": ["data"],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "orderId": {
+                        "type": "integer"
+                      },
+                      "productName": {
+                        "type": "string"
+                      },
+                      "user": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "number"
+                      },
+                      "deliveryType": {
+                        "type": "string"
+                      },
+                      "date": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "orderId",
+                      "productName",
+                      "user",
+                      "price",
+                      "deliveryType",
+                      "date",
+                      "status"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data/customers": {
+      "get": {
+        "summary": "List of customers",
+        "tags": ["data"],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "photo": {
+                        "type": "string"
+                      },
+                      "firstName": {
+                        "type": "string"
+                      },
+                      "lastName": {
+                        "type": "string"
+                      },
+                      "city": {
+                        "type": "string"
+                      },
+                      "country": {
+                        "type": "string"
+                      },
+                      "phone": {
+                        "type": "string"
+                      },
+                      "totalBuys": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "photo",
+                      "firstName",
+                      "lastName",
+                      "city",
+                      "country",
+                      "phone",
+                      "totalBuys"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data/products": {
+      "get": {
+        "summary": "List of products",
+        "tags": ["data"],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "productId": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "number"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "image": {
+                        "type": "string"
+                      },
+                      "parameters": {},
+                      "metrics": {}
+                    },
+                    "required": [
+                      "productId",
+                      "name",
+                      "price",
+                      "type",
+                      "image",
+                      "parameters",
+                      "metrics"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data/events": {
+      "get": {
+        "summary": "List of calendar events",
+        "tags": ["data"],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "eventId": {
+                        "type": "integer"
+                      },
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "required": ["eventId", "title"],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data/notifications": {
+      "get": {
+        "summary": "List of notifications",
+        "tags": ["data"],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "time": {
+                        "type": "string"
+                      },
+                      "icon": {
+                        "type": "string"
+                      },
+                      "isNew": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "title",
+                      "description",
+                      "time",
+                      "icon",
+                      "isNew"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "error", "message"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -4,29 +4,20 @@ import compress from "@fastify/compress";
 import cors from "@fastify/cors";
 import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
-import { fromNodeHeaders } from "better-auth/node";
 import Fastify from "fastify";
 import { existsSync, readFileSync } from "fs";
-import mercurius from "mercurius";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
 import { auth } from "./auth.js";
 import { validateEnv } from "./config.js";
 import { prisma } from "./db.js";
-import schema from "./graphql/schema.js";
-
-/**
- * Extend MercuriusContext with Better Auth session data
- * Allows accessing session in GraphQL resolvers and hooks
- */
-type BetterAuthSession = Awaited<ReturnType<typeof auth.api.getSession>>;
-
-declare module "mercurius" {
-  interface MercuriusContext {
-    session: BetterAuthSession;
-  }
-}
+import {
+  DATA_PREFIX,
+  DOCS_PREFIX,
+  registerApiDocs,
+} from "./plugins/apiDocs.js";
+import { dataRoutes } from "./routes/data.js";
 
 /** Get package.json for version info (used in health endpoint) */
 const __filename = fileURLToPath(import.meta.url);
@@ -52,7 +43,7 @@ export const buildApp = async () => {
 
   /**
    * Security: Helmet headers (XSS, clickjacking protection)
-   * CSP disabled in dev for GraphiQL, enabled in production
+   * CSP disabled in dev for Swagger UI, enabled in production
    */
   await fastify.register(helmet, {
     contentSecurityPolicy: process.env.NODE_ENV === "production",
@@ -140,57 +131,11 @@ export const buildApp = async () => {
     }
   });
 
-  /** GraphQL API powered by Mercurius */
-  await fastify.register(mercurius, {
-    schema,
-    graphiql: process.env.NODE_ENV !== "production", // ✅ Disable in production
-    path: "/graphql",
+  /** OpenAPI document for the data API, Swagger UI outside production */
+  await registerApiDocs(fastify, packageJson.version);
 
-    // Security: Query complexity limits
-    queryDepth: 12, // Prevent deeply nested queries
-
-    // Context function - extract Better Auth session for auth checks
-    context: async (request, reply) => {
-      try {
-        const session = await auth.api.getSession({
-          headers: fromNodeHeaders(request.headers),
-        });
-        return { request, reply, session };
-      } catch (error) {
-        fastify.log.error({ err: error }, "Session extraction failed");
-        return { request, reply, session: null };
-      }
-    },
-
-    // Error handling - sanitize errors in production, full details in dev
-    errorFormatter: (execution) => {
-      fastify.log.error({ err: execution.errors }, "[GraphQL Error]");
-      const isProduction = process.env.NODE_ENV === "production";
-      return {
-        statusCode: 200,
-        response: {
-          data: execution.data || null,
-          errors: isProduction
-            ? [{ message: "Internal server error" }]
-            : execution.errors || [{ message: "Internal server error" }],
-        },
-      };
-    },
-  });
-
-  /** Security: Require authentication for all GraphQL queries */
-  fastify.graphql.addHook(
-    "preExecution",
-    async (_schema, _document, context) => {
-      if (!context.session) {
-        throw new mercurius.ErrorWithProps(
-          "Not authenticated",
-          { code: "UNAUTHENTICATED" },
-          401,
-        );
-      }
-    },
-  );
+  /** REST data API, every route requires a session */
+  await fastify.register(dataRoutes, { prefix: DATA_PREFIX });
 
   /**
    * Health check endpoint
@@ -283,9 +228,10 @@ export const buildApp = async () => {
       },
 
       endpoints: {
-        graphql: "/graphql",
+        data: `${DATA_PREFIX}/*`,
         auth: "/api/auth/*",
         health: "/health",
+        docs: DOCS_PREFIX,
       },
 
       responseTime: `${totalResponseTime}ms`,
@@ -334,9 +280,12 @@ if (isDirectRun) {
   try {
     await fastify.listen({ port: PORT, host: HOST });
     console.log("🚀 Nellavio Backend (Fastify) started");
-    console.log(`📊 GraphQL endpoint: http://localhost:${PORT}/graphql`);
+    console.log(`📊 REST API: http://localhost:${PORT}${DATA_PREFIX}`);
     console.log(`🔐 Better Auth endpoint: http://localhost:${PORT}/api/auth/*`);
     console.log(`💚 Health check: http://localhost:${PORT}/health`);
+    if (process.env.NODE_ENV !== "production") {
+      console.log(`📖 API docs: http://localhost:${PORT}${DOCS_PREFIX}`);
+    }
   } catch (err) {
     fastify.log.error(err);
     process.exit(1);

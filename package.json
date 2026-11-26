@@ -1,6 +1,6 @@
 {
   "name": "nellavio-backend",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Open source Node.js backend for Nellavio dashboard",
   "license": "MIT",
   "type": "module",
@@ -22,6 +22,7 @@
     "type-check": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\"",
+    "openapi:generate": "tsx src/scripts/generateOpenapi.ts",
     "prepare": "husky"
   },
   "engines": {
@@ -33,17 +34,18 @@
     "@fastify/cors": "^11.4.1",
     "@fastify/helmet": "^13.2.0",
     "@fastify/rate-limit": "^11.2.2",
+    "@fastify/swagger": "^9.9.3",
+    "@fastify/swagger-ui": "^6.1.3",
+    "@fastify/type-provider-zod": "^1.0.3",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "better-auth": "^1.7.20",
     "dotenv": "^18.0.10",
     "fastify": "^5.12.8",
-    "graphql": "^17.1.0",
-    "graphql-type-json": "^0.3.2",
-    "mercurius": "^16.12.2",
     "pg": "^8.23.1",
     "prisma": "^7.10.1",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "zod": "^4.6.7"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

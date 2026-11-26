@@ -1,0 +1,342 @@
+{
+  "homepage": {
+    "bestSellingProducts": [
+      {
+        "name": "Camera Mark II",
+        "sales": 799,
+        "profit": 799.5
+      }
+    ],
+    "customerSatisfaction": [
+      {
+        "brandName": "Brand A",
+        "customerSatisfaction": 4.5,
+        "totalSales": 1200,
+        "numberOfOrders": 30
+      }
+    ],
+    "threeSmallCards": [
+      {
+        "title": "Sales",
+        "metric": "$12,345",
+        "metricPrev": "$10,000",
+        "delta": "23.4",
+        "deltaType": "increase",
+        "color": "green",
+        "increased": true,
+        "changeValue": 23.4,
+        "changeText": "vs last month",
+        "chartData": [
+          {
+            "date": "Jan",
+            "value": 799
+          },
+          {
+            "date": "Feb",
+            "value": 799.5,
+            "extra": {
+              "nested": [1, 2, null]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Sales",
+        "metric": "$12,345",
+        "metricPrev": "$10,000",
+        "delta": "23.4",
+        "deltaType": "increase",
+        "color": "green",
+        "increased": false,
+        "changeValue": 799,
+        "changeText": "vs last month",
+        "chartData": [
+          {
+            "date": "Jan",
+            "value": 799
+          },
+          {
+            "date": "Feb",
+            "value": 799.5,
+            "extra": {
+              "nested": [1, 2, null]
+            }
+          }
+        ]
+      }
+    ],
+    "fourSmallCards": [
+      {
+        "title": "Sales",
+        "metric": "$12,345",
+        "metricPrev": "$10,000",
+        "delta": "23.4",
+        "deltaType": "increase",
+        "color": "green",
+        "increased": true,
+        "changeValue": 23.4,
+        "changeText": "vs last month",
+        "chartData": []
+      }
+    ],
+    "revenueOverTime": [
+      {
+        "date": "2026-01-01",
+        "websiteSales": 799,
+        "inStoreSales": 0
+      }
+    ],
+    "revenuePerCountry": [
+      {
+        "name": "Poland",
+        "price": 799.5
+      }
+    ],
+    "weeklyPerformance": [
+      {
+        "name": "Mon",
+        "revenue": 799,
+        "profit": 799.5
+      }
+    ],
+    "weeklyActivities": [
+      {
+        "id": 1,
+        "user": "Admin",
+        "action": "logged in",
+        "time": "10:00",
+        "icon": "user",
+        "color": "blue"
+      },
+      {
+        "id": 2,
+        "user": null,
+        "action": "system backup",
+        "time": "11:00",
+        "icon": "server",
+        "color": "gray"
+      }
+    ]
+  },
+  "analytics": {
+    "assets": [
+      {
+        "name": "Asset A",
+        "industry": "Tech",
+        "sales": 799,
+        "delta": 5.2,
+        "deltaType": "increase",
+        "status": "active"
+      }
+    ],
+    "revenueTrends": [
+      {
+        "month": "Jan",
+        "sales": 799,
+        "profit": 799.5
+      }
+    ],
+    "todaySales": [
+      {
+        "hour": "08:00",
+        "today": 10,
+        "average": 8,
+        "yesterday": 7
+      }
+    ],
+    "yearOverview": [
+      {
+        "name": "Jan",
+        "phones": 1,
+        "tablets": 2,
+        "laptops": 3
+      }
+    ],
+    "marketMetrics": [
+      {
+        "metric": "Price",
+        "phones": 50,
+        "laptops": 70,
+        "maxValue": 100
+      }
+    ],
+    "kpis": [
+      {
+        "key": "revenue",
+        "value": 799,
+        "change": -2.5,
+        "format": "currency"
+      }
+    ],
+    "recentTransactions": [
+      {
+        "orderId": "ORD-001",
+        "product": "Phone",
+        "category": "Electronics",
+        "amount": 799.5,
+        "status": "completed"
+      }
+    ],
+    "topCustomers": [
+      {
+        "name": "Jane",
+        "handle": "@jane",
+        "amount": 799,
+        "tier": "gold"
+      }
+    ],
+    "salesChannels": [
+      {
+        "key": "online",
+        "share": 60
+      }
+    ],
+    "summary": {
+      "todaySalesTotal": 2276000.5
+    }
+  },
+  "analyticsWithoutSummary": {
+    "assets": [
+      {
+        "name": "Asset A",
+        "industry": "Tech",
+        "sales": 799,
+        "delta": 5.2,
+        "deltaType": "increase",
+        "status": "active"
+      }
+    ],
+    "revenueTrends": [
+      {
+        "month": "Jan",
+        "sales": 799,
+        "profit": 799.5
+      }
+    ],
+    "todaySales": [
+      {
+        "hour": "08:00",
+        "today": 10,
+        "average": 8,
+        "yesterday": 7
+      }
+    ],
+    "yearOverview": [
+      {
+        "name": "Jan",
+        "phones": 1,
+        "tablets": 2,
+        "laptops": 3
+      }
+    ],
+    "marketMetrics": [
+      {
+        "metric": "Price",
+        "phones": 50,
+        "laptops": 70,
+        "maxValue": 100
+      }
+    ],
+    "kpis": [
+      {
+        "key": "revenue",
+        "value": 799,
+        "change": -2.5,
+        "format": "currency"
+      }
+    ],
+    "recentTransactions": [
+      {
+        "orderId": "ORD-001",
+        "product": "Phone",
+        "category": "Electronics",
+        "amount": 799.5,
+        "status": "completed"
+      }
+    ],
+    "topCustomers": [
+      {
+        "name": "Jane",
+        "handle": "@jane",
+        "amount": 799,
+        "tier": "gold"
+      }
+    ],
+    "salesChannels": [
+      {
+        "key": "online",
+        "share": 60
+      }
+    ],
+    "summary": null
+  },
+  "orders": [
+    {
+      "orderId": 1001,
+      "productName": "Laptop",
+      "user": "John",
+      "price": 799,
+      "deliveryType": "Express",
+      "date": "2026-01-15",
+      "status": "Delivered"
+    },
+    {
+      "orderId": 1002,
+      "productName": "Tablet",
+      "user": "Anna",
+      "price": 799.5,
+      "deliveryType": "Standard",
+      "date": "2026-01-16",
+      "status": "Pending"
+    }
+  ],
+  "customers": [
+    {
+      "photo": "/user1.png",
+      "firstName": "John",
+      "lastName": "Doe",
+      "city": "Warsaw",
+      "country": "Poland",
+      "phone": "+48 123 456 789",
+      "totalBuys": 12
+    }
+  ],
+  "products": [
+    {
+      "productId": "PROD-1",
+      "name": "Phone",
+      "price": 799.5,
+      "type": "Phone",
+      "image": "/phone.png",
+      "parameters": [
+        {
+          "title": "Screen",
+          "value": "6.1 inch"
+        }
+      ],
+      "metrics": [
+        {
+          "title": "Sales",
+          "firstValue": 799,
+          "secondValue": 799.5
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "eventId": 1,
+      "title": "Team meeting"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "1",
+      "title": "New order",
+      "description": "Order #1001 was placed",
+      "time": "5 min ago",
+      "icon": "cart",
+      "isNew": true
+    }
+  ]
+}

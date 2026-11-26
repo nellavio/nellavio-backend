@@ -13,5 +13,5 @@
 - [ ] `npm run lint` passes
 - [ ] `npm run type-check` passes
 - [ ] `npm test` passes
-- [ ] No breaking changes to the GraphQL schema (or documented if intentional)
+- [ ] No breaking changes to the REST API contract (or documented if intentional)
 - [ ] Environment variables documented if new ones were added

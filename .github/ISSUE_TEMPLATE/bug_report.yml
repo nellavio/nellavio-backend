@@ -33,7 +33,7 @@ body:
       label: Area
       description: Which part of the backend is affected?
       options:
-        - GraphQL API
+        - REST API
         - Authentication (Better Auth)
         - Database (Prisma)
         - Docker

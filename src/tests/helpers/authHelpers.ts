@@ -12,8 +12,8 @@ interface MockAuth {
 const mockAuth = auth as unknown as MockAuth;
 
 /**
- * Mock an authenticated session for GraphQL tests.
- * Call this in beforeEach to make GraphQL queries pass the auth guard.
+ * Mock an authenticated session for data API tests.
+ * Call this in beforeEach to make data requests pass the auth guard.
  */
 export const mockAuthenticatedSession = () => {
   mockAuth.api.getSession.mockResolvedValue({

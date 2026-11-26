@@ -13,15 +13,7 @@ import { mockAuthenticatedSession } from "./helpers/authHelpers.js";
 import { createTestApp } from "./helpers/buildTestApp.js";
 import { mockPrisma } from "./helpers/mockPrisma.js";
 
-const sendGraphQL = (app: FastifyInstance, query: string) =>
-  app.inject({
-    method: "POST",
-    url: "/graphql",
-    headers: { "content-type": "application/json" },
-    payload: JSON.stringify({ query }),
-  });
-
-/** Helper: mock all 10 analytics sub-resolvers with empty results */
+/** Helper: mock all 10 analytics queries with empty results */
 const mockAllAnalytics = () => {
   mockPrisma.asset.findMany.mockResolvedValue([]);
   mockPrisma.revenueTrend.findMany.mockResolvedValue([]);
@@ -35,7 +27,7 @@ const mockAllAnalytics = () => {
   mockPrisma.analyticsSummary.findFirst.mockResolvedValue(null);
 };
 
-/** Helper: mock all 8 homepage sub-resolvers with empty arrays */
+/** Helper: mock all 8 homepage queries with empty arrays */
 const mockAllHomepage = () => {
   mockPrisma.bestSellingProduct.findMany.mockResolvedValue([]);
   mockPrisma.customerSatisfaction.findMany.mockResolvedValue([]);
@@ -47,7 +39,7 @@ const mockAllHomepage = () => {
   mockPrisma.weeklyActivity.findMany.mockResolvedValue([]);
 };
 
-describe("Composite queries - analytics", () => {
+describe("Composite routes - analytics", () => {
   let app: FastifyInstance;
 
   beforeAll(async () => {
@@ -80,52 +72,61 @@ describe("Composite queries - analytics", () => {
       { id: "1", month: "Jan", sales: 1000, profit: 500 },
     ]);
 
-    const response = await sendGraphQL(
-      app,
-      "{ analytics { assets { id name } revenueTrends { id month } } }",
-    );
-    const body = JSON.parse(response.body);
+    const response = await app.inject({
+      method: "GET",
+      url: "/api/data/analytics",
+    });
+    const body = response.json();
 
     expect(response.statusCode).toBe(200);
-    expect(body.data.analytics.assets).toEqual([{ id: "1", name: "Asset A" }]);
-    expect(body.data.analytics.revenueTrends).toEqual([
-      { id: "1", month: "Jan" },
+    expect(body.assets).toEqual([
+      {
+        name: "Asset A",
+        industry: "Tech",
+        sales: 100,
+        delta: 5.2,
+        deltaType: "up",
+        status: "active",
+      },
+    ]);
+    expect(body.revenueTrends).toEqual([
+      { month: "Jan", sales: 1000, profit: 500 },
     ]);
   });
 
-  it("one failing sub-resolver causes error in entire analytics (Promise.all)", async () => {
+  it("one failing query causes error in entire analytics (Promise.all)", async () => {
     mockAllAnalytics();
     mockPrisma.asset.findMany.mockRejectedValue(
       new Error("Assets table corrupted"),
     );
 
-    const response = await sendGraphQL(
-      app,
-      "{ analytics { assets { id } revenueTrends { id } } }",
-    );
-    const body = JSON.parse(response.body);
+    const response = await app.inject({
+      method: "GET",
+      url: "/api/data/analytics",
+    });
 
-    expect(body.errors).toBeDefined();
-    expect(body.errors.length).toBeGreaterThan(0);
+    expect(response.statusCode).toBe(500);
+    expect(response.json()).not.toHaveProperty("assets");
   });
 
-  it("returns empty arrays when no data in all sub-resolvers", async () => {
+  it("returns empty arrays and null summary when no data", async () => {
     mockAllAnalytics();
 
-    const response = await sendGraphQL(
-      app,
-      "{ analytics { assets { id } revenueTrends { id } todaySales { id } } }",
-    );
-    const body = JSON.parse(response.body);
+    const response = await app.inject({
+      method: "GET",
+      url: "/api/data/analytics",
+    });
+    const body = response.json();
 
     expect(response.statusCode).toBe(200);
-    expect(body.data.analytics.assets).toEqual([]);
-    expect(body.data.analytics.revenueTrends).toEqual([]);
-    expect(body.data.analytics.todaySales).toEqual([]);
+    expect(body.assets).toEqual([]);
+    expect(body.revenueTrends).toEqual([]);
+    expect(body.todaySales).toEqual([]);
+    expect(body.summary).toBeNull();
   });
 });
 
-describe("Composite queries - homepage", () => {
+describe("Composite routes - homepage", () => {
   let app: FastifyInstance;
 
   beforeAll(async () => {
@@ -157,47 +158,55 @@ describe("Composite queries - homepage", () => {
       },
     ]);
 
-    const response = await sendGraphQL(
-      app,
-      "{ homepage { bestSellingProducts { id name } weeklyActivities { id } } }",
-    );
-    const body = JSON.parse(response.body);
+    const response = await app.inject({
+      method: "GET",
+      url: "/api/data/homepage",
+    });
+    const body = response.json();
 
     expect(response.statusCode).toBe(200);
-    expect(body.data.homepage.bestSellingProducts).toEqual([
-      { id: "1", name: "Phone" },
+    expect(body.bestSellingProducts).toEqual([
+      { name: "Phone", sales: 500, profit: 200 },
     ]);
-    expect(body.data.homepage.weeklyActivities).toEqual([{ id: 1 }]);
+    expect(body.weeklyActivities).toEqual([
+      {
+        id: 1,
+        user: "Admin",
+        action: "login",
+        time: "10:00",
+        icon: "user",
+        color: "blue",
+      },
+    ]);
   });
 
-  it("one failing sub-resolver causes error in entire homepage (Promise.all)", async () => {
+  it("one failing query causes error in entire homepage (Promise.all)", async () => {
     mockAllHomepage();
     mockPrisma.bestSellingProduct.findMany.mockRejectedValue(
       new Error("Best selling table down"),
     );
 
-    const response = await sendGraphQL(
-      app,
-      "{ homepage { bestSellingProducts { id } weeklyActivities { id } } }",
-    );
-    const body = JSON.parse(response.body);
+    const response = await app.inject({
+      method: "GET",
+      url: "/api/data/homepage",
+    });
 
-    expect(body.errors).toBeDefined();
-    expect(body.errors.length).toBeGreaterThan(0);
+    expect(response.statusCode).toBe(500);
+    expect(response.json()).not.toHaveProperty("bestSellingProducts");
   });
 
-  it("returns empty arrays when no data in all sub-resolvers", async () => {
+  it("returns empty arrays when no data", async () => {
     mockAllHomepage();
 
-    const response = await sendGraphQL(
-      app,
-      "{ homepage { bestSellingProducts { id } weeklyActivities { id } threeSmallCards { id } } }",
-    );
-    const body = JSON.parse(response.body);
+    const response = await app.inject({
+      method: "GET",
+      url: "/api/data/homepage",
+    });
+    const body = response.json();
 
     expect(response.statusCode).toBe(200);
-    expect(body.data.homepage.bestSellingProducts).toEqual([]);
-    expect(body.data.homepage.weeklyActivities).toEqual([]);
-    expect(body.data.homepage.threeSmallCards).toEqual([]);
+    expect(body.bestSellingProducts).toEqual([]);
+    expect(body.weeklyActivities).toEqual([]);
+    expect(body.threeSmallCards).toEqual([]);
   });
 });

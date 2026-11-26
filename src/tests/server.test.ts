@@ -157,7 +157,7 @@ describe("Server - Rate limiting", () => {
   });
 });
 
-describe("Server - GraphiQL", () => {
+describe("Server - Swagger UI", () => {
   let originalNodeEnv: string | undefined;
 
   beforeEach(() => {
@@ -168,22 +168,38 @@ describe("Server - GraphiQL", () => {
     process.env.NODE_ENV = originalNodeEnv;
   });
 
-  it("GraphiQL is disabled in production", async () => {
+  it("Swagger UI is disabled in production", async () => {
     process.env.NODE_ENV = "production";
     const prodApp = await createTestApp();
 
     const response = await prodApp.inject({
       method: "GET",
-      url: "/graphql",
+      url: "/docs",
       headers: {
         accept: "text/html",
       },
     });
 
-    const body = response.body;
-    expect(body).not.toContain("graphiql");
-    expect(body).not.toContain("GraphiQL");
+    expect(response.statusCode).toBe(404);
+    expect(response.body).not.toContain("swagger");
 
     await prodApp.close();
+  });
+
+  it("Swagger UI is available outside production", async () => {
+    const devApp = await createTestApp();
+
+    const response = await devApp.inject({
+      method: "GET",
+      url: "/docs/",
+      headers: {
+        accept: "text/html",
+      },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toContain("swagger");
+
+    await devApp.close();
   });
 });

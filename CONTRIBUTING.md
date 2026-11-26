@@ -63,7 +63,7 @@ Husky pre-commit hooks will automatically run ESLint and Prettier on staged file
 
 - Focused - one concern per PR
 - Passes all CI checks (lint, type-check, tests, build)
-- No breaking changes to the GraphQL schema without discussion
+- No breaking changes to the REST API contract (openapi.json) without discussion
 - New environment variables documented in the PR description
 - Does not introduce console errors or warnings
 
